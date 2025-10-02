@@ -1,0 +1,1 @@
+export const DASHBOARD_TOP_REFERRALS_COUNT = 10;
