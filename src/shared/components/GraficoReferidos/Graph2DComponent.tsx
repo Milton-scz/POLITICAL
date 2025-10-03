@@ -31,10 +31,9 @@ const Graph2DComponent = forwardRef<any, Graph2DProps>(
       },
     }));
 
-    const data: GraphData = useMemo(() => {
-      const usersWithChildren = users.filter((user) => user.totalReferrals > 0);
-      return buildGraphFromUsers(usersWithChildren);
-    }, [users]);
+  const data: GraphData = useMemo(() => {
+  return buildGraphFromUsers(users);
+}, [users]);
 
     const isDark =
       typeof window !== "undefined" && document.body.classList.contains("dark");
@@ -82,7 +81,7 @@ const Graph2DComponent = forwardRef<any, Graph2DProps>(
           linkDirectionalParticleSpeed={() => 0.002}
           linkColor={() => (isDark ? "#bbbbbb" : "#555555")}
           nodeLabel={(node: any) =>
-            `${node.name}\nRed: ${node.childCount}\nNivel: ${node.level}`
+            `${node.name}`
           }
           nodeCanvasObject={(node: any, ctx) => {
             const size = Math.max(6, node.childCount * 3);

@@ -5,11 +5,13 @@ import { affiliatesService } from "@/shared/services/affiliates/affiliates.servi
 import { agentService } from "@/shared/services/agent/agent.service";
 
 export default function Home() {
-  const getTopReferrals = affiliatesService.getTopReferrals;
+  const getTopReferrals = (limit?: number) => affiliatesService.getTopReferrals(limit ?? 50);
   const getTopProducts = agentService.getTopProducts;
+
   return (
     <div>
-      <Dashboard getTopReferrals={getTopReferrals} getTopProducts={getTopProducts} />
+      <Dashboard getTopReferrals={getTopReferrals}  />
     </div>
   );
 }
+

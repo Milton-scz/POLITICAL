@@ -19,24 +19,21 @@ export type Node = {
   level: number;
   childCount: number;
 };
+
 export type Link = { source: string; target: string };
 export type GraphData = { nodes: Node[]; links: Link[] };
 
 export function buildGraphFromUsers(users: IReferral[]): GraphData {
-  // Filtrar solo nodos con hijos
-  const nodesWithChildren = users.filter((user) => user.totalReferrals > 0);
-
   const nodes: Node[] = [];
   const links: Link[] = [];
   const levels: Record<number, number> = {};
 
-  // IDs válidos para los enlaces
-  const validNodeIds = new Set(nodesWithChildren.map((u) => u.id));
-
-  nodesWithChildren.forEach((user) => {
+  users.forEach((user) => {
+    // Calcular nivel
     const level = user.referrerId ? (levels[user.referrerId] ?? 0) + 1 : 0;
     levels[user.id] = level;
 
+    // Agregar el nodo aunque no tenga hijos
     nodes.push({
       id: String(user.id),
       name: user.name,
@@ -44,8 +41,8 @@ export function buildGraphFromUsers(users: IReferral[]): GraphData {
       childCount: user.totalReferrals,
     });
 
-    // Solo agregar links si ambos nodos existen
-    if (user.referrerId && validNodeIds.has(user.referrerId)) {
+    // Solo agregar link si tiene referrerId válido
+    if (user.referrerId !== null) {
       links.push({ source: String(user.referrerId), target: String(user.id) });
     }
   });
